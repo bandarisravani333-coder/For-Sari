@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat with Sissy 👯‍♀️</title>
+    <style>
+        body { background: #f3e8ff; font-family: 'Segoe UI', sans-serif; margin: 0; display: flex; justify-content: center; }
+        
+        /* Mobile Frame */
+        .chat-container { 
+            width: 100%; max-width: 400px; height: 100vh; background: #fff; 
+            display: flex; flex-direction: column; box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        /* Header */
+        header { 
+            background: #a855f7; color: white; padding: 15px; 
+            display: flex; align-items: center; gap: 10px;
+        }
+        .profile-pic { width: 40px; height: 40px; background: #ddd; border-radius: 50%; overflow: hidden; }
+        .profile-pic img { width: 100%; height: 100%; object-fit: cover; }
+        .header-info h2 { margin: 0; font-size: 16px; }
+        .header-info p { margin: 0; font-size: 12px; opacity: 0.8; }
+
+        /* Messages */
+        #chat-window { 
+            flex: 1; padding: 20px; overflow-y: auto; 
+            background: #fdf4ff; display: flex; flex-direction: column; gap: 10px;
+        }
+        .message { 
+            max-width: 80%; padding: 10px 15px; border-radius: 18px; 
+            font-size: 14px; line-height: 1.4; position: relative;
+            animation: slideIn 0.3s ease;
+        }
+        .sent { background: #a855f7; color: white; align-self: flex-end; border-bottom-right-radius: 2px; }
+        .received { background: #e9d5ff; color: #581c87; align-self: flex-start; border-bottom-left-radius: 2px; }
+        
+        @keyframes slideIn { from { transform: translateY(10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        
+        .chat-img { width: 100%; border-radius: 10px; margin-top: 5px; }
+
+        /* Bottom Bar */
+        footer { padding: 15px; border-top: 1px solid #eee; text-align: center; color: #a855f7; font-weight: bold; cursor: pointer; background: #faf5ff; }
+    </style>
+</head>
+<body>
+
+    <div class="chat-container">
+        <header>
+            <div class="profile-pic"><img src="your_pic.jpg"></div>
+            <div class="header-info">
+                <h2>Sissy 💖</h2>
+                <p>online</p>
+            </div>
+        </header>
+
+        <div id="chat-window">
+            </div>
+
+        <footer onclick="nextMessage()">
+            Tap to read message... 👆
+        </footer>
+    </div>
+
+    <script>
+        const messages = [
+            { type: 'received', text: "Hey! Just wanted to tell you something..." },
+            { type: 'received', text: "I know we fight over clothes and argue about small things 🙄" },
+            { type: 'received', text: "But honestly, I don't know what I'd do without you." },
+            { type: 'received', img: "sister_photo1.jpg", text: "Remember this day? We were so happy! 📸" },
+            { type: 'received', text: "You aren't just my sister, you're my first ever best friend." },
+            { type: 'received', text: "Thanks for always keeping my secrets and shielding me from Mom's scolding! 😂" },
+            { type: 'received', img: "sister_photo2.jpg", text: "I'll always be here for you, no matter how much we annoy each other. ❤️" },
+            { type: 'received', text: "Love you to the moon and back, Sissy! 🌙✨" }
+        ];
+
+        let index = 0;
+        const chatWindow = document.getElementById('chat-window');
+
+        function nextMessage() {
+            if (index < messages.length) {
+                const msg = messages[index];
+                const div = document.createElement('div');
+                div.className = `message ${msg.type}`;
+                
+                if (msg.img) {
+                    div.innerHTML = `<img src="${msg.img}" class="chat-img"><br>${msg.text}`;
+                } else {
+                    div.innerText = msg.text;
+                }
+                
+                chatWindow.appendChild(div);
+                chatWindow.scrollTop = chatWindow.scrollHeight;
+                index++;
+            } else {
+                document.querySelector('footer').innerText = "End of chat 💜";
+            }
+        }
+    </script>
+</body>
+</html>
